@@ -1,0 +1,4 @@
+interface:
+  display_name: "Who Broke It First"
+  short_description: "Trace a reproducible regression to its first failing commit"
+  default_prompt: "Use $who-broke-it-first to trace this regression and verify its passing parent."
