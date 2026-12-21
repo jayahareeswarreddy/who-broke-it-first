@@ -48,6 +48,19 @@ class Regression(unittest.TestCase):
     def test_wrong_baseline(self):
         self.assertIn("Unexpected baseline", self.trace(good=3).stderr)
 
+    def test_merge_reports_integration(self):
+        self.git("switch", "-qc", "integration", self.revs[2])
+        self.git("merge", "--no-ff", "-qm", "integrate", self.revs[-1])
+        head = self.git("rev-parse", "HEAD")
+        result = self.trace()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("First failing commit (first-parent): " + head, result.stdout)
+        self.assertIn("Passing parent: " + self.revs[2], result.stdout)
+        self.assertIn("first-parent chain", self.trace(good=3).stderr)
+
+    def test_invalid_revision(self):
+        self.assertIn("Inconclusive", self.trace(good=-1).stderr)
+
     def test_flaky(self):
         flag = self.root / "flag"
         check = f"""from pathlib import Path

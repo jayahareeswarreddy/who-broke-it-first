@@ -1,0 +1,14 @@
+{
+  "name": "who-broke-it-first",
+  "description": "Trace a reproducible regression to the first failing Git commit in fresh local checkouts",
+  "owner": {
+    "name": "jayahareeswarreddy"
+  },
+  "plugins": [
+    {
+      "name": "who-broke-it-first",
+      "source": "./",
+      "description": "Trace a reproducible regression to the first failing Git commit in fresh local checkouts"
+    }
+  ]
+}

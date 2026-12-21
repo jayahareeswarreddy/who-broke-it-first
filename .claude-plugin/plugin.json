@@ -1,0 +1,19 @@
+{
+  "name": "who-broke-it-first",
+  "description": "Trace a reproducible regression to the first failing Git commit in fresh local checkouts",
+  "version": "0.1.0",
+  "author": {
+    "name": "jayahareeswarreddy",
+    "url": "https://github.com/jayahareeswarreddy"
+  },
+  "homepage": "https://github.com/jayahareeswarreddy/who-broke-it-first",
+  "repository": "https://github.com/jayahareeswarreddy/who-broke-it-first",
+  "license": "MIT",
+  "keywords": [
+    "git",
+    "regression",
+    "bisect",
+    "debugging",
+    "agent-skills"
+  ]
+}
