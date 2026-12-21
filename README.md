@@ -76,6 +76,10 @@ The script tests both endpoints, bisects the first-parent history, and repeats b
 
 Temporary clones exclude ignored files, local dependencies and uncommitted edits. They are not a security sandbox. Use trusted history, offline checks and disposable fixtures. Avoid changing the repository during a run. Each check defaults to 60 seconds. Use `--timeout 120` before the revisions to change it.
 
+## Save evidence
+
+Add `--report ../regression.json` before the two revisions to create a new JSON file after verification. It records the command as an argument array, tested revisions (0 passes, 1 fails), the parent-to-commit diff and the basis for confidence. Existing files are never overwritten. Store it outside the repository and review it before sharing. Arguments and source changes may contain sensitive information.
+
 ## Verify locally
 
 Run `python -m unittest discover -s tests -v` from this directory. The tests create disposable Git histories and exercise a known regression, dirty checkout, inconsistent results, unavailable check and incorrect baseline.

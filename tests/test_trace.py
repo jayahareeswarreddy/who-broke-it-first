@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import subprocess
 import sys
 import tempfile
@@ -26,8 +27,8 @@ class Regression(unittest.TestCase):
             self.git("commit", "--no-gpg-sign", "--allow-empty", "-qm", str(i))
             self.revs.append(self.git("rev-parse", "HEAD"))
 
-    def trace(self, check=CHECK, good=0):
-        return subprocess.run([sys.executable, str(SCRIPT), self.revs[good], "HEAD",
+    def trace(self, check=CHECK, good=0, options=()):
+        return subprocess.run([sys.executable, str(SCRIPT), *options, self.revs[good], "HEAD",
                                "--", sys.executable, "-c", check],
                               cwd=self.root, capture_output=True, text=True)
 
@@ -44,6 +45,18 @@ class Regression(unittest.TestCase):
         result = self.trace("raise SystemExit(125)")
         self.assertIn("exit 125", result.stderr)
         self.assertEqual(result.returncode, 2)
+
+    def test_report(self):
+        options = ["--report", "result.json"]
+        result = self.trace(options=options)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        path = self.root / "result.json"
+        data = json.loads(path.read_text())
+        self.assertEqual(data["first_failing"], self.revs[3])
+        self.assertIn("diff --git a/state", data["diff"])
+        self.assertEqual(data["check_argv"][-1], CHECK)
+        self.assertEqual(self.trace(options=options).returncode, 2)
+        self.assertEqual(data, json.loads(path.read_text()))
 
     def test_wrong_baseline(self):
         self.assertIn("Unexpected baseline", self.trace(good=3).stderr)

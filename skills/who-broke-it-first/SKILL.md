@@ -5,6 +5,8 @@ description: Locate the first commit that introduced a reproducible regression b
 
 # Who broke it first
 
+When the user requests a saved report, use `--report PATH` before GOOD with a new private path outside the working tree. It contains the full check arguments and diff. Avoid sensitive arguments and do not upload the report automatically.
+
 1. Identify the exact behavior, known good ref, failing ref (usually HEAD), and a repeatable local check. Inspect history and existing tests first. Ask for missing evidence if no reliable baseline exists. Uncommitted changes are excluded.
 2. Confirm the check returns 0 for success and 1 only for this symptom. Use 125 for unavailable prerequisites and other errors. Prefer a fixed external check that works across revisions. A missing script, import failure or different failing test cannot establish a regression.
 3. Run only trusted revisions and an authorized, offline, side-effect-free check. A temporary checkout isolates files but still runs code with your permissions. Avoid credentials, production access, package installation and network calls. Never reset or clean the user's checkout.
